@@ -228,3 +228,5 @@ footer a:hover { text-decoration: underline; }
   h1 { font-size: 1.6rem; }
   body { padding: 20px 14px 36px; }
 }
+
+[hidden] { display: none !important; }
