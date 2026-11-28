@@ -21,9 +21,11 @@ Built for the [#20022 quest](https://github.com/pollinations/pollinations/issues
   measured words per minute) goes to the text model, which returns a strength, one thing to work
   on, and a clearer version of the line. *Hear the improved line* sends that sentence to
   `gen.pollinations.ai/audio/…` (`openai/tts-1`).
-- Sign-in is the **Pollinations Connect** widget (`<polli-connect>` with the publishable app key):
-  the visitor approves a scoped key, the app reads only `widget.apiKey`, and every call is paid
-  from their own pollen. No key is ever pasted into the page.
+- Sign-in is the documented **Pollinations Connect** drop-in button
+  (`@pollinations/ui@0.1.0-alpha.20/dist/connect.js` from jsDelivr): the visitor approves a scoped
+  key, the app reads only `widget.apiKey`, and every call is paid from their own pollen. No app key
+  is needed (`BRING_YOUR_OWN_POLLEN.md`: "This works without an App Key"), so no visitor ever pastes
+  a key into the page.
 
 ## Privacy
 
