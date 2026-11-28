@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EchoCoach — practise speaking and singing, hear what to fix</title>
+<meta name="description" content="Practise out loud and get a coach that listens: a pitch tuner for singing and a speech coach for speaking, built on Pollinations models.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>EchoCoach</h1>
+    <span class="tag">speak · sing · improve</span>
+  </div>
+  <p class="lede">Practise out loud and get a coach that listens. <b>Sing</b> tracks your pitch against a
+     target note; <b>Speak</b> hears what you said and tells you how to say it better. Every model call is
+     paid from your own pollen balance — <b>Sign in with Pollinations</b> to start, and the app never sees a key.</p>
+  <polli-connect app-key="pk_P2wJEmpQQ4OAIVt5" budget="5" expiry="7" models="text,audio" hide-buy-pollen></polli-connect>
+</header>
+
+<main>
+  <nav class="tabs" role="tablist">
+    <button class="tab on" data-panel="sing" role="tab" aria-selected="true">Sing</button>
+    <button class="tab" data-panel="speak" role="tab" aria-selected="false">Speak</button>
+  </nav>
+
+  <section id="panel-sing" class="panel" role="tabpanel">
+    <div class="row">
+      <span class="label">Target note</span>
+      <div id="notes" class="notes"></div>
+    </div>
+    <div class="tuner">
+      <canvas id="dial" width="360" height="200" aria-label="pitch dial"></canvas>
+      <div class="readout">
+        <span id="hz">—</span> Hz · <span id="cents">—</span> cents · <span id="verdict">ready</span>
+      </div>
+    </div>
+    <div class="row">
+      <button id="sing-start" class="primary">Start listening</button>
+      <button id="sing-stop" disabled>Stop and get feedback</button>
+      <button id="ref" class="ghost">Hear the note</button>
+    </div>
+    <div class="meter" aria-hidden="true"><div id="meter-fill"></div></div>
+    <p class="hint">Hold the note for a few seconds. Aim for the needle in the middle; green means you are
+       within 10 cents. Nothing is recorded or uploaded — the pitch is measured in your browser.</p>
+    <div id="sing-feedback" class="feedback" hidden>
+      <h2>Coach</h2>
+      <div id="sing-text"></div>
+      <button id="sing-voice" class="ghost">Read the coaching aloud</button>
+      <audio id="sing-audio" controls hidden></audio>
+    </div>
+  </section>
+
+  <section id="panel-speak" class="panel" role="tabpanel" hidden>
+    <div class="row">
+      <button id="speak-start" class="primary">Record a line</button>
+      <button id="speak-stop" disabled>Stop</button>
+      <span id="speak-state" class="label">idle</span>
+    </div>
+    <label class="field">
+      <span class="label">What you said (edit if the browser misheard)</span>
+      <textarea id="transcript" rows="3" placeholder="Press Record a line, speak for a few seconds, then edit the transcript here if needed."></textarea>
+    </label>
+    <div class="row">
+      <button id="speak-feedback" class="primary">Get feedback</button>
+      <button id="speak-clear" class="ghost">Clear</button>
+    </div>
+    <div id="speak-result" class="feedback" hidden>
+      <h2>Coach</h2>
+      <div id="speak-text"></div>
+      <button id="speak-voice" class="ghost">Hear the improved line</button>
+      <audio id="speak-audio" controls hidden></audio>
+    </div>
+    <p class="hint">Speech recognition runs in your browser (Chrome and Edge). If it is unavailable, type
+       your line and ask for feedback anyway. The transcript is sent to a Pollinations text model; audio
+       never leaves the page.</p>
+  </section>
+</main>
+
+<footer>
+  <a href="https://pollinations.ai/?ref=echocoach">Pollinations</a> ·
+  built for quest <a href="https://github.com/pollinations/pollinations/issues/20022">#20022</a> ·
+  you spend from your own pollen balance.
+</footer>
+
+<script src="https://gen.pollinations.ai/connect.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
